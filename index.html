@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta name="google-site-verification" content="FANp8TvvXwuLRQEqQfVhnRGw4lhRJjA-NGKe3q61mEc" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relax Tour - Canlı və Premium Rayon Turları</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .tour-card { display: none; opacity: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+        
+        /* Səhifəyə və rənglərə yumşaq keçid effekti */
+        body, nav, div, section, button, h1, h2, h3, p, label, input, select {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        html.dark body { background-color: #0f172a !important; color: #f1f5f9 !important; }
+        html.dark nav { background-color: rgba(15, 23, 42, 0.85) !important; border-color: rgba(249, 115, 22, 0.2) !important; }
+        html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark span:not(.bg-orange-500):not(.bg-emerald-400) { color: #ffffff !important; }
+        html.dark p { color: #cbd5e1 !important; }
+        html.dark .tour-card, html.dark #custom-tour-modal > div, html.dark #booking-modal > div, html.dark #reyler > div > div, html.dark #live-notification { background-color: #1e293b !important; border-color: #334155 !important; color: #ffffff !important; }
+        html.dark input, html.dark select, html.dark textarea { background-color: #334155 !important; border-color: #475569 !important; color: #ffffff !important; }
+        html.dark #faq > div > div { background-color: #1e293b !important; border-color: #334155 !important; }
+        html.dark #faq button { color: #ffffff !important; }
+        html.dark #faq button:hover { color: #f97316 !important; }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-slate-800 antialiased scroll-smooth">
+
+    <nav class="bg-white/80 backdrop-blur-xl fixed w-full top-0 z-50 border-b border-orange-500/10 shadow-sm shadow-orange-500/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3 cursor-pointer group">
+                    <div class="bg-gradient-to-br from-amber-400 to-orange-500 text-white p-2.5 rounded-2xl shadow-lg shadow-orange-500/20 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-bus-simple text-xl -rotate-12 group-hover:rotate-0 transition-transform duration-300"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tight text-slate-900">
+                        Relax<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">Tour</span>
+                    </span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-6 font-bold text-sm tracking-wide">
+                    <a href="#" class="text-orange-500 bg-orange-500/10 px-4 py-2 rounded-full">Ana Səhifə</a>
+                    <a href="#turlar" class="text-slate-600 hover:text-orange-500 transition duration-300">Turlarımız 🚌</a>
+                    <button onclick="openCustomTourModal()" class="text-purple-600 hover:text-purple-700 transition duration-300 font-extrabold flex items-center gap-1 cursor-pointer bg-transparent border-0">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Öz Turunu Yarat
+                    </button>
+                    <a href="#ustunlukler" class="text-slate-600 hover:text-orange-500 transition duration-300">Niyə Biz? ✨</a>
+                    <a href="#faq" class="text-slate-600 hover:text-orange-500 transition duration-300">Suallar 🤔</a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-3">
+                    <button onclick="openCustomTourModal()" class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-5 py-2.5 rounded-xl font-bold shadow-md shadow-purple-500/10 hover:opacity-95 transition-all text-xs cursor-pointer">
+                        <i class="fa-solid fa-map-location-dot mr-1"></i> Özəl İstiqamət
+                    </button>
+                    <button onclick="openBookingModal('Ümumi Sorğu')" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-5 py-2.5 rounded-xl font-bold shadow-md shadow-emerald-500/10 hover:opacity-95 transition-all text-xs cursor-pointer">
+                        <i class="fa-brands fa-whatsapp mr-1 text-sm"></i> Sürətli Rezerv
+                    </button>
+                    <button onclick="toggleDarkMode()" class="text-slate-600 hover:text-orange-500 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 p-2.5 rounded-xl transition-all cursor-pointer mr-2 flex items-center justify-center">
+                        <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-slate-800 hover:text-orange-500 focus:outline-none p-2 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                        <i id="hamburger-icon" class="fa-solid fa-bars text-xl transition-transform duration-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="fixed top-20 left-0 w-full bg-white/95 backdrop-blur-2xl border-b border-slate-100 shadow-xl hidden flex-col p-6 space-y-4 font-bold text-base transition-all duration-300 z-40">
+            <a href="#" onclick="toggleMobileMenu()" class="text-orange-500 bg-orange-50/50 p-3 rounded-xl block">Ana Səhifə</a>
+            <a href="#turlar" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-orange-500 p-3 rounded-xl block">Turlarımız 🚌</a>
+            <button onclick="toggleMobileMenu(); openCustomTourModal();" class="text-purple-600 hover:text-purple-700 p-3 rounded-xl block text-left w-full font-extrabold bg-transparent border-0">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Öz Turunu Yarat
+            </button>
+            <a href="#ustunlukler" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-orange-500 p-3 rounded-xl block">Niyə Biz? ✨</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-orange-500 p-3 rounded-xl block">Suallar 🤔</a>
+            <hr class="border-slate-100 my-2">
+            <div class="flex flex-col gap-3 pt-2">
+                <button onclick="toggleMobileMenu(); openCustomTourModal();" class="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-3.5 rounded-xl font-bold text-sm">
+                    <i class="fa-solid fa-map-location-dot mr-1"></i> Özəl İstiqamət
+                </button>
+                <button onclick="toggleMobileMenu(); openBookingModal('Ümumi Sorğu');" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-3.5 rounded-xl font-bold text-sm">
+                    <i class="fa-brands fa-whatsapp mr-1 text-base"></i> Sürətli Rezerv
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-gradient-to-b from-orange-50/40 via-white to-transparent">
+        <div class="absolute top-1/4 -left-20 w-72 h-72 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-20 w-96 h-96 bg-orange-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full px-6 sm:px-8 py-12">
+            <div class="lg:col-span-7 text-left space-y-6 z-10">
+                <span class="inline-flex items-center gap-1.5 py-2 px-4 rounded-full text-xs font-extrabold bg-orange-500/10 text-orange-600 uppercase tracking-wider shadow-sm">
+                    🚀 Sezonun Ən Eksklüziv Turları Başladı!
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
+                    Həftəsonu evdə oturub <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600">sıxılmağa son! 🎉</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-xl">
+                    Hər şənbə və bazar bütün qayğıları Bakıda qoyub rayonlara qaçırıq. İstər qrup turlarımıza qoşulun, istərsə də özəl marşrutunuzu özünüz dizayn edin!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#turlar" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-8 py-4 rounded-2xl font-black text-base shadow-lg shadow-orange-500/30 hover:opacity-95 hover:translate-y-[-2px] transition-all duration-200 text-center no-underline">
+                        Hazır Turları Seç 🚌
+                    </a>
+                    <button onclick="openCustomTourModal()" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-8 py-4 rounded-2xl font-black text-base shadow-lg shadow-purple-500/20 hover:opacity-95 hover:translate-y-[-2px] transition-all duration-200 text-center cursor-pointer">
+                        ✨ Öz Turunu Yarat
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
+                <div class="absolute -inset-3 border-2 border-dashed border-orange-500/10 rounded-[2.5rem] pointer-events-none"></div>
+                <div class="w-full h-[450px] sm:h-[500px] rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-900/10 relative group">
+                    <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <source src="laza.mov" type="video/mp4">
+                        Brauzeriniz video elementini dəstəkləmir.
+                    </video>
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-3.5 rounded-xl border border-white/40 shadow-xl">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] font-extrabold text-orange-600 uppercase tracking-wider block mb-0.5">🔥 Ən Çox Satılan</span>
+                                <h3 class="font-bold text-base text-slate-900 leading-tight">Qusar Nağılı-LAZA</h3>
+                            </div>
+                            <span class="bg-orange-500 text-white font-black text-xs px-3 py-1.5 rounded-lg shadow-md whitespace-nowrap">25 AZN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="turlar" class="py-24 max-w-7xl mx-auto px-6 sm:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12 space-y-3">
+            <span class="text-orange-500 text-sm font-extrabold uppercase tracking-widest">🚌 Kolleksiyamız</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Önümüzdəki Həftəsonu Haraya Gedirik?</h2>
+            <p class="text-slate-500 font-medium">Yerlər məhduddur, yerinizi indidən bron edin.</p>
+        </div>
+
+        <div class="flex justify-center items-center gap-3 mb-12 flex-wrap">
+            <button onclick="filterTours('all')" id="filter-btn-all" class="filter-btn bg-slate-900 text-white px-5 py-2.5 rounded-full font-bold text-xs tracking-wide shadow-md transition-all duration-300 cursor-pointer border-0">
+                Hamısı ✨
+            </button>
+            <button onclick="filterTours('günübirlik')" id="filter-btn-günübirlik" class="filter-btn bg-white text-slate-600 border border-slate-200 hover:border-orange-500 hover:text-orange-500 px-5 py-2.5 rounded-full font-bold text-xs tracking-wide transition-all duration-300 cursor-pointer">
+                Günübirlik Turlar ☀️
+            </button>
+            <button onclick="filterTours('ekstrim')" id="filter-btn-ekstrim" class="filter-btn bg-white text-slate-600 border border-slate-200 hover:border-orange-500 hover:text-orange-500 px-5 py-2.5 rounded-full font-bold text-xs tracking-wide transition-all duration-300 cursor-pointer">
+                Macəra & Ekstrim 🏔️
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div id="skeleton-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 col-span-full">
+                <div class="bg-white dark:bg-slate-900 rounded-[2rem] p-6 space-y-6 border border-slate-100 dark:border-slate-800 animate-pulse">
+                    <div class="h-48 bg-slate-200 dark:bg-slate-800 rounded-2xl w-full"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-1/3"></div>
+                    <div class="h-6 bg-slate-200 dark:bg-slate-800 rounded-md w-3/4"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-full"></div>
+                    <div class="h-10 bg-slate-200 dark:bg-slate-800 rounded-xl w-full"></div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-[2rem] p-6 space-y-6 border border-slate-100 dark:border-slate-800 animate-pulse hidden md:block">
+                    <div class="h-48 bg-slate-200 dark:bg-slate-800 rounded-2xl w-full"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-1/3"></div>
+                    <div class="h-6 bg-slate-200 dark:bg-slate-800 rounded-md w-3/4"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-full"></div>
+                    <div class="h-10 bg-slate-200 dark:bg-slate-800 rounded-xl w-full"></div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-[2rem] p-6 space-y-6 border border-slate-100 dark:border-slate-800 animate-pulse hidden lg:block">
+                    <div class="h-48 bg-slate-200 dark:bg-slate-800 rounded-2xl w-full"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-1/3"></div>
+                    <div class="h-6 bg-slate-200 dark:bg-slate-800 rounded-md w-3/4"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-md w-full"></div>
+                    <div class="h-10 bg-slate-200 dark:bg-slate-800 rounded-xl w-full"></div>
+                </div>
+            </div>
+
+            <div class="tour-card bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-xl shadow-slate-900/5 flex flex-col group transition-all duration-500" data-category="günübirlik">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="qubaqecres.jpg" alt="Tur Şəkli" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-900 font-black px-4 py-2 rounded-xl shadow-sm text-sm">15 AZN</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-slate-900">Quba Qaçreş</h3>
+                        <p class="text-slate-500 text-sm font-medium leading-relaxed">Nəqliyyat, Tur bələdçisi və yol əyləncələri daxil.</p>
+                    </div>
+                    <button onclick="openBookingModal('Quba Qaçreş Turu')" class="w-full bg-slate-900 hover:bg-orange-500 text-white font-bold py-3.5 rounded-xl transition-colors duration-300 text-center text-sm flex items-center justify-center space-x-2 cursor-pointer border-0">
+                        <i class="fa-solid fa-file-signature text-base"></i>
+                        <span>Rezerv Anketini Doldur</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tour-card bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-xl shadow-slate-900/5 flex flex-col group transition-all duration-500" data-category="günübirlik">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="Xanbulan.webp" alt="Tur Şəkli" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-slate-900 font-black px-4 py-2 rounded-xl shadow-sm text-sm">20 AZN</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-slate-900">Xanbulan Gölü Turu</h3>
+                        <p class="text-slate-500 text-sm font-medium leading-relaxed">Sıx meşələrin əhatəsində yerləşən füsunkar Xanbulan gölünə unudulmaz səyahət!</p>
+                    </div>
+                    <button onclick="openBookingModal('Xanbulan Gölü Turu')" class="w-full bg-slate-900 hover:bg-orange-500 text-white font-bold py-3.5 rounded-xl transition-colors duration-300 text-center text-sm flex items-center justify-center space-x-2 cursor-pointer border-0">
+                        <i class="fa-solid fa-file-signature text-base"></i>
+                        <span>Rezerv Anketini Doldur</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tour-card bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-xl shadow-slate-900/5 flex flex-col group transition-all duration-500" data-category="ekstrim">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="ismayilliqaranohur.png" alt="Tur Şəkli" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-purple-600 font-black px-4 py-2 rounded-xl shadow-sm text-sm">20 AZN</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-slate-900">Gizli Cənnət Qaranohur</h3>
+                        <p class="text-slate-500 text-sm font-medium leading-relaxed">Sıx meşələrin qoynunda gizlənən füsunkar Qaranohur gölü.</p>
+                    </div>
+                    <button onclick="openBookingModal('Gizli Cənnət Qaranohur Turu')" class="w-full bg-slate-900 hover:bg-orange-500 text-white font-bold py-3.5 rounded-xl transition-colors duration-300 text-center text-sm flex items-center justify-center space-x-2 cursor-pointer border-0">
+                        <i class="fa-solid fa-file-signature text-base"></i>
+                        <span>Rezerv Anketini Doldur</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ustunlukler" class="bg-white dark:bg-slate-900/50 py-24 border-y border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16 space-y-3">
+                <span class="text-orange-500 text-sm font-extrabold uppercase tracking-widest">✨ Fərqimiz</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Niyə Məhz Relax Tour?</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="space-y-4 text-center md:text-left">
+                    <div class="bg-orange-50 dark:bg-slate-800 w-14 h-14 rounded-2xl flex items-center justify-center text-orange-500 text-2xl mx-auto md:mx-0 shadow-sm">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Premium Nəqliyyat</h3>
+                    <p class="text-slate-500 text-sm font-medium leading-relaxed">Yol boyu yorulmayacağınız, kondisionerli və təmiz səyahət avtobusu.</p>
+                </div>
+                <div class="space-y-4 text-center md:text-left">
+                    <div class="bg-orange-50 dark:bg-slate-800 w-14 h-14 rounded-2xl flex items-center justify-center text-orange-500 text-2xl mx-auto md:mx-0 shadow-sm">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Səmimi və Peşəkar Heyət</h3>
+                    <p class="text-slate-500 text-sm font-medium leading-relaxed">Sıxıcı olmayan, pozitiv bələdçilər və yol boyu maraqlı intellektual oyunlar.</p>
+                </div>
+                <div class="space-y-4 text-center md:text-left">
+                    <div class="bg-orange-50 dark:bg-slate-800 w-14 h-14 rounded-2xl flex items-center justify-center text-orange-500 text-2xl mx-auto md:mx-0 shadow-sm">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Sərfəli və Şəffaf Qiymət</h3>
+                    <p class="text-slate-500 text-sm font-medium leading-relaxed">Büdcənizə uyğun, gizli ödənişlər olmadan tam elan olunan qiymətlər.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-gradient-to-b from-transparent via-orange-50/20 to-transparent max-w-4xl mx-auto px-6 sm:px-8">
+        <div class="text-center mb-12 space-y-3">
+            <span class="text-orange-500 text-sm font-extrabold uppercase tracking-widest">🤔 Suallarınız Var?</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Ən Çox Verilən Suallar</h2>
+        </div>
+        <div class="space-y-4">
+            <div class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-slate-900 hover:text-orange-500 transition-colors focus:outline-none bg-transparent border-0 cursor-pointer">
+                    <span>Hava şəraiti pis olarsa tur təxirə salınır?</span>
+                    <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300 text-slate-400"></i>
+                </button>
+                <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-50/50">
+                    <p class="p-6 text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-100">
+                        Əgər rəsmi qurumlar tərəfindən tura mane olacaq kəskin hava xəbərdarlığı olarsa, turumuz iştirakçıların təhlükəsizliyi üçün təxirə salınır və ödənişiniz 100% geri qaytarılır və ya növbəti həftəyə keçirilir.
+                    </p>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-slate-900 hover:text-orange-500 transition-colors focus:outline-none bg-transparent border-0 cursor-pointer">
+                    <span>Uşaqlar üçün ödəniş qaydası necədir?</span>
+                    <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300 text-slate-400"></i>
+                </button>
+                <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-50/50">
+                    <p class="p-6 text-sm text-slate-600 font-medium leading-relaxed border-t border-slate-100">
+                        0-5 yaş arası uşaqlar üçün turumuz tamamilə ödənişsizdir (əgər avtobusda əlavə oturacaq tələb olunmursa).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="elaqe" class="bg-slate-950 text-slate-400 py-16">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-2 justify-between items-center gap-8 border-b border-slate-800 pb-12">
+            <div class="space-y-4 text-center md:text-left">
+                <span class="text-xl font-extrabold text-white tracking-tight">Relax<span class="text-orange-500">Tour</span></span>
+                <p class="text-sm max-w-sm text-slate-400">Bizimlə hər həftəsonu yeni bir rayonu və gözəl xatirələri kəşf edin. Rahatlığınız bizim öncəliyimizdir.</p>
+            </div>
+            <div class="flex justify-center md:justify-end space-x-4">
+                <a href="#" class="bg-slate-900 hover:bg-orange-500 hover:text-white w-12 h-12 rounded-xl flex items-center justify-center text-lg text-slate-300 transition-colors duration-300 no-underline"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="bg-slate-900 hover:bg-orange-500 hover:text-white w-12 h-12 rounded-xl flex items-center justify-center text-lg text-slate-300 transition-colors duration-300 no-underline"><i class="fa-brands fa-tiktok"></i></a>
+                <button onclick="openBookingModal('Ümumi Sorğu')" class="bg-slate-900 hover:bg-emerald-500 hover:text-white w-12 h-12 rounded-xl flex items-center justify-center text-lg text-slate-300 transition-colors duration-300 cursor-pointer border-0"><i class="fa-brands fa-whatsapp"></i></button>
+            </div>
+        </div>
+        <div class="text-center pt-8 text-xs text-slate-600 font-medium">
+            &copy; 2026 Relax Tour. Bütün hüquqlar qorunur.
+        </div>
+    </footer>
+
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-all duration-300 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
+        <div class="bg-white dark:bg-slate-800 rounded-[2rem] w-full max-w-sm p-8 shadow-2xl relative border border-slate-100 dark:border-slate-700">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 dark:hover:text-white bg-transparent border-0 text-lg cursor-pointer">✕</button>
+            <h3 id="modal-tour-title" class="text-xl font-bold mb-4 dark:text-white">Rezervasiya</h3>
+            <form onsubmit="submitReservation(event)" class="space-y-3">
+                <input type="hidden" id="form-tour-name">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Adınız və Soyadınız</label>
+                    <input type="text" id="form-full-name" required placeholder="Məs: Elnur Aslanov" class="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 text-sm">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Telefon nömrəsi</label>
+                    <input type="tel" id="form-phone" required placeholder="Məs: +994 50 695 88 34" class="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 text-sm">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nəfər sayı</label>
+                    <input type="number" id="form-count" required min="1" value="1" class="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 text-sm">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Qeyd (istəyə bağlı)</label>
+                    <textarea id="form-notes" placeholder="Xüsusi istəkləriniz..." class="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 text-sm h-20 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3.5 rounded-xl font-bold transition-colors border-0 cursor-pointer text-sm shadow-md shadow-orange-500/20">
+                    Rezervasiyanı Tamamla
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="custom-tour-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden opacity-0 transition-all duration-300 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-[2.5rem] shadow-2xl p-8 relative border border-slate-100 dark:border-slate-700">
+            <button onclick="closeCustomTourModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 bg-transparent border-0 text-lg cursor-pointer">✕</button>
+            <div class="mb-6">
+                <span class="text-xs font-extrabold text-purple-600 uppercase tracking-wider block mb-1">✨ Xəyalındakı Səyahət</span>
+                <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Öz Turunu Yarat</h3>
+            </div>
+            <form onsubmit="submitCustomTourForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-1.5">Gedilməli Rayon / Bölgə</label>
+                    <select id="custom-tour-region" onchange="calculateEstimatedPrice()" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 focus:outline-none">
+                        <option value="" disabled selected>Rayon seçin...</option>
+                        <option value="Quba">Quba 🏔️</option>
+                        <option value="Qusar">Qusar ❄️</option>
+                        <option value="Qəbələ">Qəbələ 🎡</option>            
+                        <option value="İsmayıllı (Lahıc)">İsmayıllı (Lahıc) 🔨</option>                      
+                        <option value="Lənkəran / Lerik">Lənkəran / Lerik 🍋</option>
+                        <option value="Digər">Digər (Qeyddə yazacam) 📍</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-1.5">Xüsusi Gəzməli Yerlər (İstək)</label>
+                    <input type="text" id="custom-tour-places" placeholder="Məs: Xınalıq kəndi, Maralgöl..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-1.5">Nəzərdə Tutulan Tarix</label>
+                        <input type="date" id="custom-tour-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-1.5">Səyahətçi Sayı</label>
+                        <input type="number" id="custom-tour-people" min="1" max="100" value="1" oninput="calculateEstimatedPrice()" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-1.5">Adınız və Telefonunuz</label>
+                    <input type="text" id="custom-user-contact" placeholder="Məs: Məmməd +994 50 123 45 67" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm">
+                </div>
+                <div id="price-box" class="bg-purple-50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900 rounded-2xl p-4 text-center hidden">
+                    <span class="text-[10px] uppercase font-extrabold tracking-wider text-purple-600 block mb-0.5">💰 Təxmini Büdcə</span>
+                    <span id="estimated-price" class="text-xl font-black text-purple-950 dark:text-purple-300">0 AZN</span>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black py-4 rounded-xl text-sm border-0 cursor-pointer shadow-lg shadow-purple-500/20">
+                    <i class="fa-brands fa-whatsapp text-lg mr-1"></i> Xüsusi Tur Sorğusu Göndər
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="live-notification" class="fixed bottom-6 left-6 z-50 bg-white/95 backdrop-blur-md border border-slate-100 dark:bg-slate-900/95 dark:border-slate-800 p-4 rounded-2xl shadow-2xl flex items-center space-x-3 max-w-sm transition-all duration-500 translate-y-20 opacity-0 pointer-events-none">
+        <div class="bg-orange-500 text-white w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 animate-pulse">
+            <i class="fa-solid fa-fire"></i>
+        </div>
+        <div>
+            <p id="notification-text" class="text-xs font-bold text-slate-800 dark:text-slate-200 leading-snug">Bir müştəri indicə Quba turuna qeydiyyatdan keçdi!</p>
+            <span class="text-[10px] text-slate-400 font-medium block mt-0.5">İndicə · Aktiv bron</span>
+        </div>
+    </div>
+
+    <div id="gulsen-container" class="fixed bottom-0 right-0 z-50 flex flex-col items-end pointer-events-none p-4 pb-20 sm:pb-4 transition-all duration-500 ease-out">
+        <div id="gulsen-bubble" class="bg-white text-slate-800 border border-orange-500/20 px-4 py-2 rounded-2xl shadow-xl text-xs font-bold -mb-7 mr-4 opacity-100 transition-opacity duration-300 pointer-events-auto cursor-pointer animate-bounce" onclick="toggleGulsenChat()">
+            Salam, mən Gülşən! Sualın var? 🚌
+        </div>
+        <div id="gulsen-avatar" class="relative h-[250px] sm:h-[300px] w-[130px] sm:w-[160px] pointer-events-auto cursor-pointer transition-all duration-500 hover:scale-105 origin-bottom">
+            <img src="gulsen.png" id="gulsen-img" alt="Gülşən Bələdçi" class="w-full h-full object-contain filter drop-shadow-[0_10px_20_rgba(0,0,0,0.12)]" onclick="toggleGulsenChat()" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4712/4712035.png'">
+        </div>
+    </div>
+
+    <div id="gulsen-window" class="fixed bottom-6 right-[-450px] w-[92%] sm:w-[360px] h-[490px] bg-white rounded-[2rem] shadow-2xl border border-slate-100 z-50 flex flex-col overflow-hidden transition-all duration-500 ease-out dark:bg-slate-800 dark:border-slate-700">
+        <div class="bg-slate-950 p-4 flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl overflow-hidden bg-orange-500 border border-orange-400 flex items-center justify-center">
+                    <img src="gulsen.png" class="w-full h-full object-cover object-top scale-150 pt-1.5" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4712/4712035.png'">
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white tracking-wide">Gülşən · Relax Tour</h4>
+                    <span class="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span> Aktiv bələdçi
+                    </span>
+                </div>
+            </div>
+            <button onclick="toggleGulsenChat()" class="text-slate-400 hover:text-white bg-slate-900 p-2 rounded-xl transition-colors border-0 cursor-pointer">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+        </div>
+        
+        <div id="gulsen-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 dark:bg-slate-900/30">
+            <div class="flex flex-col items-start space-y-3 max-w-[85%]">
+                <div class="bg-white dark:bg-slate-700 p-3.5 rounded-2xl rounded-bl-sm shadow-sm border border-slate-100 dark:border-slate-600 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-100 leading-relaxed">
+                    Yenidən salam! 🎒 Həftəsonu planlarımız çox maraqlıdır. Sizə haranın təbiəti, gəzməli və görməli yerləri maraqlıdır? Məsləhət verim! ✨
+                </div>
+            </div>
+        </div>
+        
+        <div class="p-3 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 flex items-center space-x-2">
+            <input type="text" id="gulsen-input" onkeypress="handleKeyPress(event)" placeholder="Gülşənə sual ver..." class="flex-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all">
+            <button onclick="sendGulsenMessage()" class="bg-orange-500 hover:bg-orange-600 text-white w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0 border-0">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const MY_WHATSAPP_NUMBER = "994506958834"; 
+        let isGulsenOpen = false;
+        let isMobileMenuOpen = false;
+
+        const gulsenKnowledge = {
+            quba: {
+                keywords: ['quba', 'guba', 'qacres', 'qaçreş', 'mestargah', 'məstərgah', 'şimal', 'simal'],
+                reply: "🌲 Quba üçün sizə mütləq möhtəşəm **Qaçreş meşəsini** məsləhət görürəm! Oranın sıx ağacları və təmiz havası adamı valeh edir. Həmçinin yaxınlıqdakı məşhur **Məstərgah şəlaləsini** də mütləq görməlisiniz! 🏞️"
+            },
+            lenkeran: {
+                keywords: ['lenkeran', 'lənkəran', 'xanbulan', 'sitrus', 'cay', 'çay', 'cenub', 'cənub', 'lerik'],
+                reply: "🌴 Cənub mirvarisi Lənkəranda sıx meşələrin əhatəsində yerləşən o füsunkar **Xanbulan gölünü** mütləq görməlisiniz! Əlavə olaraq şəhər mərkəzindəki tarixi **Xan Sarayını** gəzməyi məsləhət görürəm. 🌸"
+            },
+            ismayilli: {
+                keywords: ['ismayilli', 'ismayıllı', 'qaranohur', 'lahic', 'lahıc'],
+                reply: "🪵 İsmayıllıda macəra sevirsinizsə, dağların qoynunda gizlənən o möhtəşəm **Qaranohur gölünü** mütləq görməlisiniz! Həmçinin qədim sənətkarlıq küçələri ilə məşhur olan tarixi **Lahıc qəsəbəsini** də gəzməyi unutmayın. 🌲"
+            },
+            baku: {
+                keywords: ['baki', 'bakı', 'baku', 'seher', 'şəhər'],
+                reply: "🏙️ Paytaxtımız Bakıda klassik İçərişəhər gəzintisindən əlavə, axşam saatlarında **Alov Qüllələrinin** işıqları altında dəniz kənarı bulvarda gəzməyi məsləhət görürəm! ✨"
+            },
+            greetings: {
+                keywords: ['salam', 'salom', 'helo', 'hello', 'hi', 'tur', 'turlar'],
+                reply: "Yenidən salam! 🎒 Həftəsonu üçün möhtəşəm gəzinti planlarımız var. Hazırda **Quba**, **Lənkəran** və **İsmayıllı** istiqamətlərinə gözəl proqramlarımız mövcuddur. Sizə hansı bölgə maraqlıdır? ✨"
+            }
+        };
+
+        const whatsappKeywords = ['qiymet', 'qiymət', 'neceye', 'neçəyə', 'pul', 'pulu', 'azn', 'manat', 'bilet', 'bron', 'rezerv', 'vpa', 'wp', 'whatsapp', 'əlaqə', 'elave', 'əlavə', 'neçə', 'nece'];
+
+        // Səhifə yüklənəndə skeletonu idarə etmək
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const skeleton = document.getElementById('skeleton-container');
+                if (skeleton) skeleton.style.display = 'none';
+
+                const cards = document.querySelectorAll('.tour-card');
+                cards.forEach(card => {
+                    card.style.display = 'flex';
+                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'scale(1)'; }, 50);
+                });
+            }, 1500); 
+            
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                const icon = document.getElementById('theme-icon');
+                if (icon) icon.className = "fa-solid fa-sun text-lg";
+            }
+        });
+
+        // Gülşən pəncərəsini açma/bağlama funksiyası
+        function toggleGulsenChat() {
+            const windowEl = document.getElementById('gulsen-window');
+            const avatarEl = document.getElementById('gulsen-avatar');
+            const bubbleEl = document.getElementById('gulsen-bubble');
+            
+            if (!windowEl) return;
+
+            if (!isGulsenOpen) {
+                windowEl.style.right = '20px'; 
+                if(bubbleEl) bubbleEl.style.opacity = '0';
+                if(avatarEl) {
+                    avatarEl.style.transform = 'translateY(350px)'; 
+                    avatarEl.style.opacity = '0';
+                }
+                isGulsenOpen = true;
+            } else {
+                windowEl.style.right = '-450px'; 
+                if(bubbleEl) bubbleEl.style.opacity = '1';
+                if(avatarEl) {
+                    avatarEl.style.transform = 'translateY(0)'; 
+                    avatarEl.style.opacity = '1';
+                }
+                isGulsenOpen = false;
+            }
+        }
+
+        // Gülşən Bot Mesaj Göndərmə Mexanizmi
+        function sendGulsenMessage() {
+            const input = document.getElementById('gulsen-input');
+            const container = document.getElementById('gulsen-messages');
+            if (!input || !container) return;
+            
+            const userText = input.value.trim().toLowerCase();
+            if (userText === "") return;
+
+            container.innerHTML += `
+                <div class="flex items-end justify-end max-w-[85%] ml-auto mb-3">
+                    <div class="bg-gradient-to-r from-orange-500 to-amber-500 text-white p-3.5 rounded-2xl rounded-br-sm shadow-md text-xs sm:text-sm font-semibold">
+                        ${input.value}
+                    </div>
+                </div>`;
+            
+            const originalText = input.value;
+            input.value = ""; 
+            container.scrollTop = container.scrollHeight;
+
+            setTimeout(() => {
+                let botReply = "";
+                let matched = false;
+                let triggersWhatsapp = false;
+
+                if (whatsappKeywords.some(word => userText.includes(word))) {
+                    triggersWhatsapp = true;
+                }
+
+                if (!triggersWhatsapp) {
+                    for (let key in gulsenKnowledge) {
+                        if (gulsenKnowledge[key].keywords.some(word => userText.includes(word))) {
+                            botReply = gulsenKnowledge[key].reply;
+                            matched = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (triggersWhatsapp || !matched) {
+                    botReply = `📲 Bu barədə sizə ən dəqiq qiymət və ətraflı məlumatı vermək üçün sizi canlı menecerimizə yönləndirirəm! <br><br> <a href="https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(originalText + ' barədə məlumat və qiymət almaq istəyirəm.')}" target="_blank" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl transition-all shadow-md mt-1 text-xs no-underline"> <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp-da Canlı Dəstək </a>`;
+                }
+
+                container.innerHTML += `
+                    <div class="flex flex-col items-start space-y-3 max-w-[85%] mb-3">
+                        <div class="bg-white dark:bg-slate-700 p-3.5 rounded-2xl rounded-bl-sm shadow-sm border border-slate-100 dark:border-slate-600 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-100 leading-relaxed">
+                            ${botReply}
+                        </div>
+                    </div>`;
+                
+                container.scrollTop = container.scrollHeight;
+            }, 500);
+        }
+
+        function handleKeyPress(e) { if (e.key === 'Enter') sendGulsenMessage(); }
+
+        // Diger köməkçi funksiyalar
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('hamburger-icon');
+            if (!isMobileMenuOpen) {
+                menu.classList.remove('hidden'); menu.classList.add('flex');
+                icon.className = "fa-solid fa-xmark text-xl transition-transform duration-300";
+                isMobileMenuOpen = true;
+            } else {
+                menu.classList.remove('flex'); menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-xl transition-transform duration-300";
+                isMobileMenuOpen = false;
+            }
+        }
+
+        function filterTours(category) {
+            const cards = document.querySelectorAll('.tour-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.className = "filter-btn bg-white text-slate-600 border border-slate-200 hover:border-orange-500 hover:text-orange-500 px-5 py-2.5 rounded-full font-bold text-xs tracking-wide transition-all duration-300 cursor-pointer");
+            document.getElementById(`filter-btn-${category}`).className = "filter-btn bg-slate-900 text-white px-5 py-2.5 rounded-full font-bold text-xs tracking-wide shadow-md transition-all duration-300 cursor-pointer border-0";
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'scale(1)'; }, 10);
+                } else {
+                    card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
+                    setTimeout(() => { card.style.display = 'none'; }, 300);
+                }
+            });
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark'); if (icon) icon.className = "fa-solid fa-moon text-lg";
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark'); if (icon) icon.className = "fa-solid fa-sun text-lg";
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function openBookingModal(tourName) {
+            const modal = document.getElementById('booking-modal');
+            const title = document.getElementById('modal-tour-title');
+            const input = document.getElementById('form-tour-name');
+            if (modal) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                if (title) title.innerText = tourName;
+                if (input) input.value = tourName;
+            }
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            if (modal) {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        async function submitReservation(event) {
+    event.preventDefault();
+
+    // Formdakı bütün məlumatları səliqəli şəkildə götürürük
+    const tourName = document.getElementById('form-tour-name').value;
+    const fullName = document.getElementById('form-full-name').value;
+    const phoneNumber = document.getElementById('form-phone').value;
+    const peopleCount = parseInt(document.getElementById('form-count').value) || 1;
+    const notes = document.getElementById('form-notes') ? document.getElementById('form-notes').value : "";
+
+    // Sənin WhatsApp nömrən (ölkə kodu ilə bitişik)
+    const whatsappNo = "994506958834"; 
+
+    // WhatsApp-a gedəcək mesajın daxili dizaynı (Səliqəli siyahı forması)
+    const mesaj = `🔥 *YENİ REZERVASİYA!* 🔥\n\n` +
+                  `🌲 *Turun Adı:* ${tourName}\n` +
+                  `👤 *Müştəri:* ${fullName}\n` +
+                  `📞 *Əlaqə Nömrəsi:* ${phoneNumber}\n` +
+                  `👥 *Nəfər Sayı:* ${peopleCount}\n` +
+                  `📝 *Qeyd:* ${notes || "Yoxdur"}`;
+
+    // Mesajı WhatsApp linkinə çeviririk
+    const whatsappLink = `https://api.whatsapp.com/send?phone=${whatsappNo}&text=${encodeURIComponent(mesaj)}`;
+
+    // Müştərini WhatsApp-a yönləndiririk və modal pəncərəni bağlayırıq
+    window.open(whatsappLink, '_blank');
+    closeBookingModal();
+}
+
+        function openCustomTourModal() {
+            const modal = document.getElementById('custom-tour-modal');
+            document.getElementById('custom-tour-date').value = "2026-05-24"; 
+            if(modal) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            }
+        }
+
+        function closeCustomTourModal() {
+            const modal = document.getElementById('custom-tour-modal');
+            if(modal) {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        function calculateEstimatedPrice() {
+            const region = document.getElementById('custom-tour-region').value;
+            const people = parseInt(document.getElementById('custom-tour-people').value) || 1;
+            const priceBox = document.getElementById('price-box');
+            const priceText = document.getElementById('estimated-price');
+            if (!region) return;
+            let basePricePerPerson = 25; 
+            if (region === 'Lənkəran / Lerik') basePricePerPerson = 28;
+            let totalPrice = basePricePerPerson * people;
+            if (people >= 10) totalPrice = Math.round(totalPrice * 0.85);
+            if(priceBox) priceBox.classList.remove('hidden');
+            if(priceText) priceText.innerHTML = `${totalPrice} AZN`;
+        }
+
+        function submitCustomTourForm(e) {
+            e.preventDefault();
+            const region = document.getElementById('custom-tour-region').value;
+            const places = document.getElementById('custom-tour-places').value;
+            const date = document.getElementById('custom-tour-date').value;
+            const people = document.getElementById('custom-tour-people').value;
+            const contact = document.getElementById('custom-user-contact').value;
+            let text = `⚡ *YENİ ÖZƏL TUR SORĞUSU* ⚡\n\n📍 *Bölgə:* ${region}\n🗺️ *Yerlər:* ${places}\n📅 *Tarix:* ${date}\n👥 *Sayı:* ${people} nəfər\n👤 *Əlaqə:* ${contact}`;
+            window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+            closeCustomTourModal();
+        }
+
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        const notifications = [
+            "Bir müştəri indicə önümüzdəki Şənbə günü üçün Quba turuna qeydiyyatdan keçdi! 🔥",
+            "İsmayıllı Lahıc macəra turu üçün indicə 3 nəfərlik qrup yeri rezerv edildi. 🚌",
+            "Bakıdan bir gəzgin 'Öz Turunu Yarat' bölməsindən istifadə etdi! ✨"
+        ];
+        function showLiveNotification() {
+            const box = document.getElementById('live-notification');
+            const textEl = document.getElementById('notification-text');
+            if(!box || !textEl) return;
+            textEl.innerText = notifications[Math.floor(Math.random() * notifications.length)];
+            box.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => box.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none'), 6000);
+        }
+        setTimeout(() => { showLiveNotification(); setInterval(showLiveNotification, 20000); }, 8000);
+    </script>
+</body>
+</html>
